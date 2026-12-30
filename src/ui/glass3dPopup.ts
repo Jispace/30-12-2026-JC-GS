@@ -81,7 +81,7 @@ const DEFAULTS: Glass3dPrefs = {
   intensity: 88,
   speed: 58,
   density: 82,
-  blur: 18,
+  blur: 15,
   surfaceOpacity: 56,
   borderOpacity: 55,
   lightIntensity: 70,
@@ -529,7 +529,7 @@ function buildDialogMarkup(): string {
             <div class="gl3d-sample-cards" aria-hidden="true">
               <div class="gl3d-sample-card">
                 <small>Surface vitrée</small>
-                <strong id="gl3d-sample-blur">Flou 18 px</strong>
+                <strong id="gl3d-sample-blur">Flou 15 px</strong>
               </div>
               <div class="gl3d-sample-card">
                 <small>Bordures &amp; lumière</small>
