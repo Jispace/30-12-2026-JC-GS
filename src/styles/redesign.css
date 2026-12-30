@@ -5990,7 +5990,6 @@ html[data-ui-style="glass"] body :is(
   .tw,
   .tw2,
   .al,
-  .pal,
   section,
   fieldset
 ) {
@@ -6768,7 +6767,7 @@ html[data-ui-style="glass"] body .th-gl3d-card {
 }
 
 /* 2) Marges & effet Glassmorphism ciblés */
-html[data-ui-style="glass"] body :is(.sxhd, .calk, .pal, .saas-rel-auto-grid, .cag-hero, .vdo-vw-row) {
+html[data-ui-style="glass"] body :is(.sxhd, .calk, .saas-rel-auto-grid, .cag-hero, .vdo-vw-row) {
   background: var(--gl-sheen), var(--gl-surf-card) !important;
   border: 1px solid var(--gl-border-soft) !important;
   border-radius: max(10px, calc(var(--gl-radius, 16px) - 2px));
@@ -6825,9 +6824,14 @@ html[data-ui-style="glass"] body .calk button:active {
 }
 
 html[data-ui-style="glass"] body .pal {
-  padding: 12px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
   margin: 12px 0 16px !important;
-  gap: 10px !important;
+  gap: 8px !important;
 }
 
 html[data-ui-style="glass"] body .pal :is(button, .pw) {
@@ -7346,7 +7350,7 @@ html[data-ui-style="glass"][data-t="d"] body section.saas-ord-filt .saas-ord-chi
   body section.saas-ord-filt .saas-ord-sort-sel {
     min-height: 44px;
     height: 44px;
-    font-size: max(14px, calc(13.5px * var(--font-scale, 1)));
+    font-size: max(16px, calc(16px * var(--font-scale, 1)));
   }
   body section.saas-ord-filt .saas-ord-chip,
   body section.saas-ord-filt .saas-ord-chips .btn.s,
@@ -7917,5 +7921,1129 @@ body section.saas-ord-auto .saas-ord-auto-ctl > .mut {
   }
 }
 
+/* ==========================================================================
+   8) Boutons icônes .btn.g.s.ibt (et .btn.ibt) — carrés arrondis uniformes
+   ========================================================================== */
+html body :is(.btn.g.s.ibt, .btn.s.ibt, .btn.ibt),
+html body :is(main#m, .win, dialog, .tw td.ra, .saas-stk-tb td.ra, .mt-table-wrap td.ra) :is(.btn.g.s.ibt, .btn.s.ibt, .btn.ibt) {
+  display: inline-grid !important;
+  place-items: center !important;
+  aspect-ratio: 1 / 1;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  flex: 0 0 auto;
+  border-radius: 10px !important;
+  box-sizing: border-box !important;
+  vertical-align: middle;
+}
 
+html body .saas-ord-acts :is(.btn.g.s.ibt, .btn.s.ibt, .btn.ibt, .oxb) {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  border-radius: 10px !important;
+  padding: 0 !important;
+}
+
+html body :is(.btn.g.s.ibt, .btn.s.ibt, .btn.ibt) svg {
+  width: 16px !important;
+  height: 16px !important;
+  display: block;
+  margin: 0 !important;
+  flex: none;
+}
+
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  html body :is(.btn.g.s.ibt, .btn.s.ibt, .btn.ibt),
+  html body :is(main#m, .win, dialog, .tw td.ra, .saas-stk-tb td.ra, .mt-table-wrap td.ra, .saas-ord-acts) :is(.btn.g.s.ibt, .btn.s.ibt, .btn.ibt) {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    border-radius: 12px !important;
+  }
+  html body :is(.btn.g.s.ibt, .btn.s.ibt, .btn.ibt) svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+}
+
+/* ==========================================================================
+   9) Tous les menus déroulants : police, alignement texte & icône
+      (mobile → tablette → ordinateur)
+   ========================================================================== */
+
+/* --- Alignement icône chevron / flèche sur TOUS les <select> natifs --- */
+@supports (appearance: base-select) {
+  html body select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-right: 12px !important;
+    background-image: none !important;
+    line-height: 1.3;
+    text-align: left;
+  }
+
+  html body :is(.saas-ord-sort-sel, .saas-ord-auto-ctl select, .sl select, .vwbar select, .dtp-title select, .docpv-st-row select, .cag-src-bar select, .tiers-trcalc-preset select) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  html body select::picker-icon {
+    content: "";
+    flex: 0 0 auto;
+    align-self: center;
+    display: block;
+    width: 7px;
+    height: 7px;
+    margin: 0 2px 0 auto;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+    translate: 0 -1.5px;
+    transform-origin: center center;
+    color: var(--mut);
+    transition: rotate 160ms ease, translate 160ms ease, color 160ms ease;
+  }
+
+  html body select:open::picker-icon {
+    rotate: 225deg;
+    translate: 0 1.5px;
+    color: var(--p);
+  }
+
+  html body select option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 8px 12px;
+    line-height: 1.3;
+  }
+
+  html body select option::checkmark {
+    order: 1;
+    margin-left: auto;
+    align-self: center;
+    line-height: 1;
+  }
+}
+
+@supports not (appearance: base-select) {
+  html body select {
+    padding-right: 34px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 10px center !important;
+    background-size: 16px 16px !important;
+  }
+
+  :root[data-t="d"] html body select,
+  html[data-t="d"] body select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    html:not([data-t="l"]) body select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+    }
+  }
+
+  html body .dtp-title select {
+    padding-right: 26px !important;
+    background-position: right 6px center !important;
+    background-size: 14px 14px !important;
+  }
+}
+
+/* --- Alignement texte & icône sur TOUS les menus déroulants personnalisés --- */
+html body #tsb-pop .tsb-pop-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  min-height: 36px;
+  padding: 7px 10px;
+  line-height: 1.3;
+  text-align: left;
+}
+html body #tsb-pop .tsb-pop-item .ni {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  display: block;
+  margin: 0;
+}
+html body #tsb-pop .tsb-pop-item span {
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.3;
+}
+html body #tsb-pop .tsb-pop-item .nb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  flex: 0 0 auto;
+  line-height: 1;
+}
+
+html body .exp-dd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  line-height: 1.25;
+}
+html body .exp-dd-btn svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  display: block;
+}
+html body .exp-dd-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 50px;
+  padding: 8px 10px;
+  text-align: left;
+}
+html body .exp-dd-ico {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  display: inline-grid;
+  place-items: center;
+}
+html body .exp-dd-ico svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+html body .exp-dd-txt {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+}
+html body .exp-dd-ext {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  flex: 0 0 auto;
+  line-height: 1.2;
+}
+html body :is(.exp-dd-hist-it, .epv-hist-it) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  line-height: 1.3;
+}
+html body .exp-dd-hist-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  line-height: 1.2;
+}
+
+html body .saas-act-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 36px;
+  padding: 7px 10px;
+  line-height: 1.3;
+  text-align: left;
+}
+html body .saas-act-item svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  display: block;
+}
+
+html body .bulk-dd-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 38px;
+  line-height: 1.3;
+}
+html body .bulk-dd-btn > span:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+}
+html body .bulk-dd-btn svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  display: block;
+}
+html body .bulk-dd-opt-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 36px;
+  line-height: 1.3;
+}
+
+html body .qfab-mi {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 7px 10px;
+  line-height: 1.3;
+  text-align: left;
+}
+html body .qfab-mi svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  display: block;
+}
+html body .qfab-mi :is(kbd, small) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  line-height: 1.2;
+}
+
+html body .hsm button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 38px;
+  padding: 9px 12px;
+  line-height: 1.3;
+}
+
+html body .hpi .hpl button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  text-align: left;
+  line-height: 1.3;
+}
+
+html body #bs-pop .bs-res {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 10px;
+  line-height: 1.3;
+}
+html body #bs-pop :is(.bs-tag, .bs-arr) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  line-height: 1.2;
+}
+html body #bs-pop .bs-tx {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+}
+
+html body #fx-add-pop .fxp-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+html body #fx-add-pop .fxp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+html body #fx-add-pop .fxp-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+}
+html body #fx-add-pop .fxp-x {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+
+/* --- Tailles de police : Ordinateur (≥ 1024px) --- */
+html body select,
+html body select option,
+html body :is(
+  #dg:not(.upop):not(.pn):not(.adlg) #fm label select,
+  #stp select,
+  .saas-toolbar .sl select,
+  .saas-lh-ctl select,
+  .saas-bud-ctl select,
+  .saas-ord-filt-top select,
+  .saas-ord-auto-ctl select,
+  .saas-rel-auto-grid select,
+  .mt-filt-grid select,
+  .omc-field select,
+  .sms-fld select,
+  .hu select,
+  .vwbar select
+) {
+  font-size: calc(13.5px * var(--font-scale, 1));
+  line-height: 1.3;
+}
+
+html body :is(
+  .saas-ord-sort-sel,
+  .epv-fld select,
+  .docpv-st-row select,
+  .cag-src-bar select,
+  .tiers-trcalc-preset select,
+  .dtp-title select,
+  #stp .st-ts-row-ctrl select,
+  #stp .st-ts-meta select
+) {
+  font-size: calc(13px * var(--font-scale, 1));
+  line-height: 1.25;
+}
+
+html body #tsb-pop :is(.tsb-pop-item, .tsb-pop-hd) {
+  font-size: calc(13.5px * var(--font-scale, 1));
+}
+html body #tsb-pop .tsb-pop-item .nb {
+  font-size: calc(11px * var(--font-scale, 1));
+}
+
+html body :is(
+  .exp-dd-item,
+  .exp-dd-txt strong,
+  .saas-act-item,
+  .bulk-dd-opt-main,
+  .bulk-dd-btn,
+  .qfab-mi,
+  .hsm button,
+  .hpi .hpl b,
+  #bs-pop .bs-res,
+  #bs-pop .bs-tx strong,
+  #fx-add-pop .fxp-top b
+) {
+  font-size: calc(13px * var(--font-scale, 1));
+  line-height: 1.3;
+}
+
+html body :is(.exp-dd-title, .hpi .hph b, #fx-add-pop .fxp-hd strong) {
+  font-size: calc(13.5px * var(--font-scale, 1));
+}
+
+html body :is(
+  .exp-dd-sub,
+  .exp-dd-txt em,
+  .exp-dd-hist-it,
+  .epv-hist-it,
+  .hpi .hpl small,
+  .hpi .hph,
+  #fx-add-pop .fxp-desc,
+  #fx-add-pop .fxp-hd-sub,
+  #bs-pop .bs-drop-hd,
+  #bs-pop .bs-tx small
+) {
+  font-size: calc(12px * var(--font-scale, 1));
+  line-height: 1.35;
+}
+
+html body :is(
+  .exp-dd-ext,
+  .exp-dd-hist-hd,
+  .exp-dd-hist-it small,
+  .exp-dd-foot,
+  .qfab-mi kbd,
+  .qfab-mi small,
+  .bulk-dd-opt-info,
+  #bs-pop .bs-tag,
+  #fx-add-pop .fxp-badge
+) {
+  font-size: calc(11px * var(--font-scale, 1));
+  line-height: 1.25;
+}
+
+html body .exp-dd-hist-badge {
+  font-size: calc(10.5px * var(--font-scale, 1));
+  line-height: 1.25;
+}
+
+/* --- Tailles & cibles : Tablette (768px – 1023px) --- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  html body select,
+  html body select option,
+  html body :is(
+    #dg:not(.upop):not(.pn):not(.adlg) #fm label select,
+    #stp select,
+    .saas-toolbar .sl select,
+    .saas-lh-ctl select,
+    .saas-bud-ctl select,
+    .saas-ord-filt-top select,
+    .saas-ord-auto-ctl select,
+    .saas-rel-auto-grid select,
+    .mt-filt-grid select,
+    .omc-field select,
+    .sms-fld select,
+    .hu select,
+    .vwbar select
+  ) {
+    font-size: calc(14px * var(--font-scale, 1));
+  }
+
+  html body :is(
+    .saas-ord-sort-sel,
+    .epv-fld select,
+    .docpv-st-row select,
+    .cag-src-bar select,
+    .tiers-trcalc-preset select,
+    .dtp-title select,
+    #stp .st-ts-row-ctrl select,
+    #stp .st-ts-meta select
+  ) {
+    font-size: calc(13.5px * var(--font-scale, 1));
+  }
+
+  html body :is(
+    #tsb-pop .tsb-pop-item,
+    .exp-dd-item,
+    .exp-dd-txt strong,
+    .saas-act-item,
+    .bulk-dd-opt-main,
+    .bulk-dd-btn,
+    .qfab-mi,
+    .hsm button,
+    .hpi .hpl b,
+    #bs-pop .bs-res,
+    #bs-pop .bs-tx strong,
+    #fx-add-pop .fxp-top b
+  ) {
+    font-size: calc(13.5px * var(--font-scale, 1));
+  }
+
+  html body :is(#tsb-pop .tsb-pop-hd, .exp-dd-title, .hpi .hph b, #fx-add-pop .fxp-hd strong) {
+    font-size: calc(14px * var(--font-scale, 1));
+  }
+
+  html body :is(#tsb-pop .tsb-pop-item, .saas-act-item, .qfab-mi, .bulk-dd-opt-main, .hsm button) {
+    min-height: 40px;
+  }
+}
+
+/* --- Tailles & cibles : Mobile (≤ 767px) — ≥16px sur les <select> (anti-zoom iOS) --- */
+@media (max-width: 767px) {
+  html body select,
+  html body :is(
+    #dg:not(.upop):not(.pn):not(.adlg) #fm label select,
+    #stp select,
+    #stp .st-ts-row-ctrl select,
+    #stp .st-ts-meta select,
+    .saas-toolbar .sl select,
+    .saas-lh-ctl select,
+    .saas-bud-ctl select,
+    .saas-ord-filt-top select,
+    .saas-ord-sort-sel,
+    .saas-ord-auto-ctl select,
+    .saas-rel-auto-grid select,
+    .mt-filt-grid select,
+    .omc-field select,
+    .sms-fld select,
+    .epv-fld select,
+    .docpv-st-row select,
+    .cag-src-bar select,
+    .tiers-trcalc-preset select,
+    .hu select,
+    .vwbar select
+  ) {
+    font-size: max(16px, calc(16px * var(--font-scale, 1)));
+    min-height: 44px;
+    line-height: 1.3;
+  }
+
+  html body select option {
+    font-size: calc(15px * var(--font-scale, 1));
+    min-height: 44px;
+  }
+
+  html body .dtp-title select {
+    font-size: calc(14.5px * var(--font-scale, 1));
+    min-height: 36px;
+  }
+
+  html body :is(
+    #tsb-pop .tsb-pop-item,
+    .exp-dd-item,
+    .exp-dd-txt strong,
+    .saas-act-item,
+    .bulk-dd-opt-main,
+    .bulk-dd-btn,
+    .qfab-mi,
+    .hsm button,
+    .hpi .hpl b,
+    #bs-pop .bs-res,
+    #bs-pop .bs-tx strong,
+    #fx-add-pop .fxp-top b
+  ) {
+    font-size: calc(14.5px * var(--font-scale, 1));
+    line-height: 1.35;
+  }
+
+  html body :is(
+    #tsb-pop .tsb-pop-item,
+    .saas-act-item,
+    .bulk-dd-btn,
+    .bulk-dd-opt-main,
+    .qfab-mi,
+    .hsm button,
+    .hpi .hpl button,
+    #bs-pop .bs-res
+  ) {
+    min-height: 44px;
+  }
+
+  html body .exp-dd-ico {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+  }
+  html body :is(.exp-dd-hist-it, .epv-hist-it) {
+    min-height: 42px;
+  }
+  html body #fx-add-pop .fxp-x {
+    width: 40px;
+    height: 40px;
+  }
+  html body :is(#tsb-pop .tsb-pop-item .ni, .qfab-mi svg, .saas-act-item svg, .bulk-dd-btn svg) {
+    width: 17px;
+    height: 17px;
+    flex-basis: 17px;
+  }
+
+  html body :is(#tsb-pop .tsb-pop-hd, .exp-dd-title, .hpi .hph b, #fx-add-pop .fxp-hd strong) {
+    font-size: calc(15px * var(--font-scale, 1));
+  }
+
+  html body :is(
+    .exp-dd-sub,
+    .exp-dd-txt em,
+    .exp-dd-hist-it,
+    .epv-hist-it,
+    .hpi .hpl small,
+    .hpi .hph,
+    #fx-add-pop .fxp-desc,
+    #fx-add-pop .fxp-hd-sub,
+    #bs-pop .bs-drop-hd,
+    #bs-pop .bs-tx small
+  ) {
+    font-size: calc(12.5px * var(--font-scale, 1));
+    line-height: 1.35;
+  }
+
+  html body :is(
+    .exp-dd-ext,
+    .exp-dd-hist-hd,
+    .exp-dd-hist-it small,
+    .exp-dd-foot,
+    .exp-dd-hist-badge,
+    .qfab-mi kbd,
+    .qfab-mi small,
+    .bulk-dd-opt-info,
+    #tsb-pop .tsb-pop-item .nb,
+    #bs-pop .bs-tag,
+    #fx-add-pop .fxp-badge
+  ) {
+    font-size: calc(11.5px * var(--font-scale, 1));
+    line-height: 1.25;
+  }
+}
+
+/* ==========================================================================
+   10) Workflow des lots — alignement & hauteur de "Tout sélectionner" /
+       "Tout déplier"
+   ========================================================================== */
+html body .saas-ord-sec-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+}
+
+html body .saas-ord-sec-hd > h3 {
+  margin: 0;
+  line-height: 1.3;
+}
+
+html body .saas-ord-sec-acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+html body .saas-ord-sec-acts :is(.saas-flow-selall, .saas-expall),
+html body .saas-ord-sec-hd > .saas-expall {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px;
+  height: 36px !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border-radius: var(--saas-r-sm, 8px) !important;
+  font-size: calc(12.5px * var(--font-scale, 1)) !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+html body .saas-ord-sec-acts .saas-flow-selall > input[type="checkbox"] {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 15px !important;
+  height: 15px !important;
+  min-height: 0 !important;
+  flex: 0 0 15px;
+  accent-color: var(--p);
+  cursor: pointer;
+}
+
+html body .saas-ord-sec-acts .saas-flow-selall > span {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+html body .saas-ord-sec-acts .saas-flow-selall:has(input:focus-visible),
+html body .saas-ord-sec-acts .saas-expall:focus-visible {
+  outline: 2px solid var(--p);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  html body .saas-ord-sec-acts :is(.saas-flow-selall, .saas-expall),
+  html body .saas-ord-sec-hd > .saas-expall {
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 13px !important;
+    font-size: calc(13px * var(--font-scale, 1)) !important;
+  }
+  html body .saas-ord-sec-acts .saas-flow-selall > input[type="checkbox"] {
+    width: 17px !important;
+    height: 17px !important;
+    flex: 0 0 17px;
+  }
+}
+
+/* ==========================================================================
+   11. THÈME PERSONNALISÉ : SWATCHES 30PX, .PAL SANS FOND & RANGE SLIDERS
+   ========================================================================== */
+
+/* 11.1 Boutons .th-sw et champ .th-sw-hex à la même hauteur de 30px */
+html body #stwin #stp .th-sw,
+html body #stp .th-sw,
+html body .th-swatches .th-sw,
+html body .th-swatches .th-sw.custom {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  flex: 0 0 30px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  box-sizing: border-box !important;
+}
+
+html body #stwin #stp .th-sw-hex,
+html body #stp .th-sw-hex,
+html body .th-swatches .th-sw-hex,
+html body input.th-sw-hex {
+  height: 30px !important;
+  min-height: 30px !important;
+  max-height: 30px !important;
+  width: 82px !important;
+  padding: 0 8px !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+  box-sizing: border-box !important;
+  vertical-align: middle;
+}
+
+html body #stwin #stp .th-swatches,
+html body .th-swatches {
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  html body #stwin #stp .th-sw,
+  html body #stp .th-sw,
+  html body .th-swatches .th-sw,
+  html body .th-swatches .th-sw.custom {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    flex: 0 0 30px !important;
+  }
+
+  html body #stwin #stp .th-sw-hex,
+  html body #stp .th-sw-hex,
+  html body .th-swatches .th-sw-hex,
+  html body input.th-sw-hex {
+    height: 30px !important;
+    min-height: 30px !important;
+    max-height: 30px !important;
+  }
+}
+
+/* 11.2 Conteneur .pal sans fond (mode standard & Glassmorphism) */
+html body .pal,
+html[data-ui-style="glass"] body .pal,
+html[data-ui-style="glass"] body #stwin #stp .pal {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+}
+
+/* 11.3 Range sliders « Thème personnalisé » (piste fine arrondie, pouce blanc cerclé, bulle flottante) */
+html body .rg-list {
+  display: grid;
+  gap: 18px;
+  margin: 8px 0 18px;
+  overflow: visible;
+}
+
+html body #stp .rg,
+html body .rg-list .rg {
+  margin: 0 0 4px !important;
+  overflow: visible;
+}
+
+html body .rg-list .rg-hd,
+html body #stp .rg-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+html body .rg-list .rg-val,
+html body #stp .rg-val {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1.5px solid color-mix(in srgb, var(--p) 62%, var(--ln));
+  background: var(--sf, #ffffff);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  box-sizing: border-box;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+:root[data-t="d"] body .rg-list .rg-val,
+:root[data-t="d"] body #stp .rg-val {
+  background: color-mix(in srgb, var(--sf, #111827) 70%, transparent);
+  border-color: color-mix(in srgb, var(--p) 72%, rgba(255, 255, 255, 0.2));
+  color: #f8fafc;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-t="l"]) body .rg-list .rg-val,
+  :root:not([data-t="l"]) body #stp .rg-val {
+    background: color-mix(in srgb, var(--sf, #111827) 70%, transparent);
+    border-color: color-mix(in srgb, var(--p) 72%, rgba(255, 255, 255, 0.2));
+    color: #f8fafc;
+  }
+}
+
+html body .rg-list .rg-trk,
+html body #stp .rg-trk {
+  position: relative;
+  height: 22px !important;
+  margin: 28px 0 2px !important;
+  border-radius: 999px;
+  background: transparent !important;
+  overflow: visible !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html body .rg-list .rg-trk::before,
+html body #stp .rg-trk::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+
+:root[data-t="d"] body .rg-list .rg-trk::before,
+:root[data-t="d"] body #stp .rg-trk::before {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-t="l"]) body .rg-list .rg-trk::before,
+  :root:not([data-t="l"]) body #stp .rg-trk::before {
+    background: rgba(255, 255, 255, 0.2);
+  }
+}
+
+html body .rg-list .rg-ticks,
+html body #stp .rg-ticks {
+  display: none !important;
+}
+
+html body .rg-list .rg-trk input[type="range"],
+html body #stp .rg-trk input[type="range"] {
+  position: absolute !important;
+  inset: -11px 0 !important;
+  width: 100% !important;
+  height: calc(100% + 22px) !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  opacity: 0 !important;
+  cursor: pointer;
+  z-index: 4;
+  touch-action: pan-y;
+}
+
+html body .rg-list .rg-trk input[type="range"]:active,
+html body #stp .rg-trk input[type="range"]:active {
+  cursor: grabbing;
+}
+
+html body .rg-list .rg-fill,
+html body #stp .rg-fill {
+  position: absolute !important;
+  left: 0 !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%);
+  height: 6px !important;
+  width: calc(9px + (100% - 18px) * var(--r, 0)) !important;
+  border-radius: 999px !important;
+  background: var(--p) !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  z-index: 2;
+  pointer-events: none;
+  transition: filter 140ms ease;
+}
+
+html body .rg-list .rg-thumb,
+html body #stp .rg-thumb {
+  position: absolute !important;
+  right: -9px !important;
+  left: auto !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  border: 2px solid var(--p) !important;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22) !important;
+  box-sizing: border-box !important;
+  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+}
+
+:root[data-t="d"] body .rg-list .rg-thumb,
+:root[data-t="d"] body #stp .rg-thumb {
+  border-width: 1.5px !important;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-t="l"]) body .rg-list .rg-thumb,
+  :root:not([data-t="l"]) body #stp .rg-thumb {
+    border-width: 1.5px !important;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45) !important;
+  }
+}
+
+html body .rg-list .rg-pill,
+html body #stp .rg-pill,
+html body .rg-list .rg-trk[data-low="1"] .rg-pill,
+html body #stp .rg-trk[data-low="1"] .rg-pill {
+  position: absolute !important;
+  right: 0 !important;
+  left: auto !important;
+  top: auto !important;
+  bottom: calc(100% + 14px) !important;
+  transform: translateX(50%) !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  height: auto !important;
+  min-width: 30px;
+  padding: 4px 7px !important;
+  border-radius: 5px !important;
+  border: 0 !important;
+  background: var(--p) !important;
+  color: var(--on, #ffffff) !important;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--p) 28%, transparent) !important;
+  font-family: inherit !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0 !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 3;
+}
+
+html body .rg-list .rg-pill::after,
+html body #stp .rg-pill::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 4px solid var(--p);
+}
+
+html body .rg-list .rg-trk input[type="range"]:hover ~ .rg-fill,
+html body #stp .rg-trk input[type="range"]:hover ~ .rg-fill {
+  filter: none !important;
+}
+
+html body .rg-list .rg-trk input[type="range"]:hover ~ .rg-fill .rg-thumb,
+html body #stp .rg-trk input[type="range"]:hover ~ .rg-fill .rg-thumb {
+  width: 18px !important;
+  height: 18px !important;
+  transform: translateY(-50%) scale(1.1) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--p) 16%, transparent), 0 1px 4px rgba(15, 23, 42, 0.24) !important;
+}
+
+html body .rg-list .rg-trk input[type="range"]:active ~ .rg-fill .rg-thumb,
+html body #stp .rg-trk input[type="range"]:active ~ .rg-fill .rg-thumb {
+  width: 18px !important;
+  height: 18px !important;
+  transform: translateY(-50%) scale(1.14) !important;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--p) 24%, transparent), 0 1px 5px rgba(15, 23, 42, 0.26) !important;
+}
+
+html body .rg-list .rg-trk input[type="range"]:focus-visible ~ .rg-fill,
+html body #stp .rg-trk input[type="range"]:focus-visible ~ .rg-fill {
+  box-shadow: none !important;
+}
+
+html body .rg-list .rg-trk input[type="range"]:focus-visible ~ .rg-fill .rg-thumb,
+html body #stp .rg-trk input[type="range"]:focus-visible ~ .rg-fill .rg-thumb {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--p) 28%, transparent) !important;
+}
+
+html body .rg-list .rg-trk input[type="range"]:disabled ~ .rg-fill,
+html body #stp .rg-trk input[type="range"]:disabled ~ .rg-fill {
+  opacity: 0.48;
+  filter: grayscale(0.35);
+}
+
+html body .rg-list .rg-scale,
+html body #stp .rg-scale {
+  margin-top: 6px;
+}
+
+html body .rg-list .rg-tickbtn,
+html body #stp .rg-tickbtn {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--mut);
+}
+
+@media (pointer: coarse) {
+  html body .rg-list .rg-trk,
+  html body #stp .rg-trk {
+    height: 28px !important;
+  }
+
+  html body .rg-list .rg-trk input[type="range"],
+  html body #stp .rg-trk input[type="range"] {
+    inset: -8px 0 !important;
+    height: calc(100% + 16px) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .rg-list :is(.rg-val, .rg-fill, .rg-thumb, .rg-pill, .rg-tickbtn),
+  html body #stp :is(.rg-val, .rg-fill, .rg-thumb, .rg-pill, .rg-tickbtn) {
+    transition: none !important;
+  }
+}
+
+html[data-st-ra="1"] body .rg-list :is(.rg-val, .rg-fill, .rg-thumb, .rg-pill, .rg-tickbtn),
+html[data-st-ra="1"] body #stp :is(.rg-val, .rg-fill, .rg-thumb, .rg-pill, .rg-tickbtn) {
+  transition: none !important;
+}
 
