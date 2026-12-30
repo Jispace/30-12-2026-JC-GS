@@ -2393,7 +2393,7 @@ html[data-ui-style="glass"] body main#m :is(
   .saas-stk-summary-card, .saas-stk-d3-card, .saas-trc-dash, .saas-trc-filt,
   .saas-catbud-sec, .saas-catbud-card, .saas-dash-bfr-sec, .saas-aud-stat,
   .sc-card, .dash-widget, .vwbar, .vwbar-global, .vwbar-global-card,
-  .tvc, .tvk, .tvch, .tvf, .tvm, .tvt, .fxc, .fxs, .cbl, .trs, .upcoming,
+  .tvc, .tvk, .tvch, .tvf, .tvm, .tvt, .cbl, .trs, .upcoming,
   .cal, .calk, .dp, .cpk, .nav2, .gfp, .ppdg, .ppd-bud-form, .co-f,
   .tiers-trcalc, .mt-filt-grid, .mt-det-panel, .mt-mob-card, .lotf-sec, .lotf-kpi,
   .av-bal-card, .av-det-grid, .vdo-toolbar, .vdo-empty, .vdo-row,
@@ -2430,7 +2430,7 @@ html[data-ui-style="glass"] body :is(
   .saas-tw, .saas-ord, .saas-kpi, .saas-fin-grp, .saas-card, .saas-empty,
   .saas-toolbar, .saas-sim-bar, .saas-fold, .saas-exp-item, .saas-lot-hist,
   .saas-rp-item, .saas-ord-chip, .saas-ord-hist-box, .saas-ord-acts,
-  .saas-ord-filt, .saas-ord-filt-top, .saas-ord-auto, .saas-ord-auto-ctl,
+  .saas-ord-filt, .saas-ord-auto,
   .saas-ord-bulk, .saas-bud-kpi, .saas-bud-gprog, .saas-bud-chart-card,
   .saas-bud-ctl, .saas-bud-alert90-item, .saas-bud-quick, .saas-tre-alert,
   .saas-tre-alert-item, .saas-dash-ck-pill, .saas-rel-chip, .saas-rel-auto,
@@ -2440,7 +2440,7 @@ html[data-ui-style="glass"] body :is(
   .saas-dash-bfr-sec, .saas-aud-stat, .saas-flow-selall, .saas-whist-fold,
   .saas-lot-qd-tb, .sc-card, .dash-widget, .vwbar, .vwbar-global, .vwbar-global-card,
   .qdc, .qdm, .qdl, .qbk-bar, .qbk-item, .tr-bar, .tr-list, .panel, .box,
-  .kpi, .tile, .stat, .tvc, .tvk, .tvch, .tvf, .tvm, .tvt, .fxc, .fxs, .cbl,
+  .kpi, .tile, .stat, .tvc, .tvk, .tvch, .tvf, .tvm, .tvt, .cbl,
   .trs, .upcoming, .cal, .calk, .dp, .cpk, .nav2, .gfp, .ppdg, .ppd-bud-form,
   .co-f, .tiers-trcalc, .mt-filt-grid, .mt-det-panel, .mt-mob-card, .lotf-sec,
   .lotf-kpi, .av-bal-card, .av-det-grid, .vdo-toolbar, .vdo-empty, .vdo-row,
@@ -6279,7 +6279,6 @@ html[data-ui-style="glass"] body :is(
   .saas-dash-alerts,
   .saas-dash-alerts .saas-tw-hd,
   .saas-dash-al-item,
-  .saas-dash-al-filters,
   .saas-dash-al-foot,
   .saas-dash-al-empty,
   .saas-dash-bfr-sec,
@@ -6670,6 +6669,1251 @@ html[data-ui-style="glass"] body .bs-pop[data-theme="dark"] :is(.bs-bar, .bs-dro
   html[data-ui-style="glass"] body :is(#bs-pop .bs-bar, .bs-pop .bs-bar, #bs-pop .bs-drop, .bs-pop .bs-drop) {
     background: var(--dlg) !important;
     border-color: var(--ln) !important;
+  }
+}
+
+/* ==========================================================================
+   Correctifs Glassmorphism : marges, vitres, boutons internes, onglets
+   Thème personnalisé, badge sidebar réduite & conteneurs sans fond/bordure
+   ========================================================================== */
+
+/* 1) Onglets du panneau « Thème personnalisé » (Palette & couleurs / Fond 3D) */
+html body .th-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 4px;
+  margin: 0 0 14px;
+  border-radius: max(10px, calc(var(--gl-radius, 12px) - 4px));
+  border: 1px solid var(--ln);
+  background: var(--inp);
+}
+
+html body .th-tabs button[role="tab"] {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: max(7px, calc(var(--gl-radius, 12px) - 7px));
+  background: transparent;
+  color: var(--mut);
+  font-weight: 600;
+  font-size: calc(12.5px * var(--font-scale, 1));
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+html body .th-tabs button[role="tab"]:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--sf) 55%, transparent);
+}
+
+html body .th-tabs button[role="tab"][aria-selected="true"] {
+  color: var(--ink);
+  background: var(--sf);
+  border-color: var(--ln);
+}
+
+html body .th-tabs button[role="tab"]:focus-visible {
+  outline: 2px solid var(--p);
+  outline-offset: 1px;
+}
+
+html body .th-gl3d-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--ln);
+  border-radius: var(--gl-radius, 12px);
+  background: var(--sf);
+}
+
+html body .th-gl3d-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+html body .th-gl3d-meta strong {
+  font-size: calc(13.5px * var(--font-scale, 1));
+  color: var(--ink);
+}
+
+html body .th-gl3d-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+html[data-ui-style="glass"] body .th-tabs {
+  background: var(--gl-surf-bar) !important;
+  border-color: var(--gl-border-soft) !important;
+  box-shadow: var(--gl-hi) !important;
+}
+
+html[data-ui-style="glass"] body .th-tabs button[role="tab"][aria-selected="true"] {
+  background: var(--gl-sheen), color-mix(in srgb, var(--gl-accent, var(--p)) 22%, var(--gl-surf-card)) !important;
+  border-color: color-mix(in srgb, var(--gl-accent, var(--p)) 44%, var(--gl-border-soft)) !important;
+  color: var(--ink) !important;
+  box-shadow: var(--gl-hi) !important;
+}
+
+html[data-ui-style="glass"] body .th-gl3d-card {
+  background: var(--gl-sheen), var(--gl-surf-card) !important;
+  border-color: var(--gl-border-soft) !important;
+  box-shadow: var(--gl-hi), var(--gl-shadow) !important;
+  backdrop-filter: blur(var(--gl-sub-blur, 15px)) saturate(var(--gl-sat)) !important;
+  -webkit-backdrop-filter: blur(var(--gl-sub-blur, 15px)) saturate(var(--gl-sat)) !important;
+}
+
+/* 2) Marges & effet Glassmorphism ciblés */
+html[data-ui-style="glass"] body :is(.sxhd, .calk, .pal, .saas-rel-auto-grid, .cag-hero, .vdo-vw-row) {
+  background: var(--gl-sheen), var(--gl-surf-card) !important;
+  border: 1px solid var(--gl-border-soft) !important;
+  border-radius: max(10px, calc(var(--gl-radius, 16px) - 2px));
+  box-shadow: var(--gl-hi), var(--gl-shadow) !important;
+  backdrop-filter: blur(var(--gl-eff-blur, 15px)) saturate(var(--gl-sat)) !important;
+  -webkit-backdrop-filter: blur(var(--gl-eff-blur, 15px)) saturate(var(--gl-sat)) !important;
+  color: var(--ink);
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html[data-ui-style="glass"] body .sxhd {
+  padding: 12px 14px !important;
+  margin: 0 0 14px !important;
+  gap: 10px 14px !important;
+  align-items: center;
+}
+
+html[data-ui-style="glass"] body .calk {
+  padding: 12px !important;
+  margin: 0 0 16px !important;
+  gap: 10px !important;
+}
+
+html[data-ui-style="glass"] body .calk button {
+  padding: 12px 14px !important;
+  margin: 0 !important;
+  background: var(--gl-sheen), var(--gl-surf-btn) !important;
+  border: 1px solid var(--gl-border-soft) !important;
+  border-radius: max(8px, calc(var(--gl-radius, 16px) - 6px)) !important;
+  box-shadow: var(--gl-hi) !important;
+  color: var(--ink) !important;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+}
+
+html[data-ui-style="glass"] body .calk button:hover {
+  background: var(--gl-sheen), color-mix(in srgb, var(--kc, var(--gl-accent, var(--p))) 14%, var(--gl-surf-card)) !important;
+  border-color: color-mix(in srgb, var(--kc, var(--gl-accent, var(--p))) 42%, var(--gl-border-soft)) !important;
+}
+
+html[data-ui-style="glass"] body .calk button[aria-pressed="true"] {
+  background: var(--gl-sheen), color-mix(in srgb, var(--kc, var(--gl-accent, var(--p))) 20%, var(--gl-surf-card)) !important;
+  border-color: color-mix(in srgb, var(--kc, var(--gl-accent, var(--p))) 54%, var(--gl-border-soft)) !important;
+  box-shadow: var(--gl-hi), 0 0 0 2px color-mix(in srgb, var(--kc, var(--gl-accent, var(--p))) 16%, transparent) !important;
+}
+
+html[data-ui-style="glass"] body .calk button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--kc, var(--gl-accent, var(--p))) 84%, var(--ink)) !important;
+  outline-offset: 2px;
+}
+
+html[data-ui-style="glass"] body .calk button:active {
+  transform: scale(0.985);
+}
+
+html[data-ui-style="glass"] body .pal {
+  padding: 12px !important;
+  margin: 12px 0 16px !important;
+  gap: 10px !important;
+}
+
+html[data-ui-style="glass"] body .pal :is(button, .pw) {
+  padding: 10px 12px !important;
+  margin: 0 !important;
+  background: var(--gl-sheen), var(--gl-surf-btn) !important;
+  border: 1px solid var(--gl-border-soft) !important;
+  border-radius: max(8px, calc(var(--gl-radius, 16px) - 6px)) !important;
+  box-shadow: var(--gl-hi) !important;
+  color: var(--ink) !important;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+}
+
+html[data-ui-style="glass"] body .pal :is(button, .pw):hover {
+  background: var(--gl-sheen), color-mix(in srgb, var(--gl-accent, var(--p)) 14%, var(--gl-surf-card)) !important;
+  border-color: color-mix(in srgb, var(--gl-accent, var(--p)) 40%, var(--gl-border-soft)) !important;
+}
+
+html[data-ui-style="glass"] body .pal :is(button.on, .pw.on, button[aria-pressed="true"]) {
+  background: var(--gl-sheen), color-mix(in srgb, var(--gl-accent, var(--p)) 22%, var(--gl-surf-card)) !important;
+  border-color: color-mix(in srgb, var(--gl-accent, var(--p)) 58%, var(--gl-border-soft)) !important;
+  box-shadow: var(--gl-hi), 0 0 0 2px color-mix(in srgb, var(--gl-accent, var(--p)) 20%, transparent) !important;
+}
+
+html[data-ui-style="glass"] body .pal :is(button, .pw):focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--gl-accent, var(--p)) 84%, var(--ink)) !important;
+  outline-offset: 2px;
+}
+
+html[data-ui-style="glass"] body .pal :is(button, .pw):active {
+  transform: scale(0.985);
+}
+
+html[data-ui-style="glass"] body .saas-rel-auto-grid {
+  padding: 14px 16px !important;
+  margin: 12px 0 14px !important;
+  gap: 12px !important;
+}
+
+html[data-ui-style="glass"] body .saas-rel-auto-grid :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  background: var(--gl-surf-inp) !important;
+  border: 1px solid var(--gl-border-soft) !important;
+  box-shadow: var(--gl-hi) !important;
+  color: var(--ink) !important;
+}
+
+html[data-ui-style="glass"] body .cag-hero {
+  padding: 18px 20px !important;
+  margin: 0 0 16px !important;
+  gap: 16px !important;
+  border-left: 4px solid var(--urg-c, var(--gl-accent, var(--p))) !important;
+}
+
+html[data-ui-style="glass"] body .vdo-vw-row {
+  padding: 12px 14px !important;
+  margin: 10px 0 0 !important;
+}
+
+html[data-ui-style="glass"] body .vdo-vw-row.is-in-dlg {
+  padding: 10px 12px !important;
+  margin: 8px 0 0 !important;
+}
+
+/* 3) Badge sur la sidebar réduite : jamais coupé, caché si vide/[hidden] */
+html:is(.tsb-col, .tsb-narrow):not([data-sbd="bottom"]):not([data-sbd="top"]) #nav.tsb :is(.tsb-grp-btn, .tsb-item) {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+html:is(.tsb-col, .tsb-narrow):not([data-sbd="bottom"]):not([data-sbd="top"]) #nav.tsb .tsb-body {
+  padding-inline: 6px !important;
+  overflow-x: visible !important;
+}
+
+html:is(.tsb-col, .tsb-narrow):not([data-sbd="bottom"]):not([data-sbd="top"]) #nav.tsb :is(.tsb-grp-nb, .tsb-stk-nb):is([hidden], :empty) {
+  display: none !important;
+}
+
+html:is(.tsb-col, .tsb-narrow):not([data-sbd="bottom"]):not([data-sbd="top"]) #nav.tsb :is(.tsb-grp-nb, .tsb-stk-nb):not([hidden]):not(:empty) {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  position: absolute !important;
+  top: -4px !important;
+  right: -4px !important;
+  z-index: 6 !important;
+  min-width: 17px !important;
+  height: 17px !important;
+  padding: 0 4px !important;
+  border-radius: 999px !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  box-sizing: border-box !important;
+  border: 1.5px solid var(--sf) !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28) !important;
+  pointer-events: none !important;
+}
+
+/* 4) Conteneurs explicitement SANS bordure ni background en mode Glassmorphism */
+html[data-ui-style="glass"] body :is(
+  .saas-hd.bar,
+  .ra,
+  .pa-empty,
+  .ana-line-ctl,
+  .sl,
+  .ord-filt-top,
+  .saas-trc-filt,
+  .saas-trc-kpis,
+  .saas-trc-kips,
+  .saas-kpis,
+  .saas-kpics,
+  .saas-ord-acts,
+  .saas-dash-al-filters
+) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+@media (max-width: 768px) {
+  html[data-ui-style="glass"] body .sxhd {
+    padding: 10px 12px !important;
+    margin: 0 0 12px !important;
+  }
+  html[data-ui-style="glass"] body .calk {
+    padding: 10px !important;
+    gap: 8px !important;
+  }
+  html[data-ui-style="glass"] body .cag-hero {
+    padding: 14px 16px !important;
+  }
+}
+
+/* ==========================================================================
+   5) Recherche et filtres — marges, alignement, lisibilité & responsive
+   ========================================================================== */
+body .ord-filt-top {
+  margin: 0 0 16px;
+}
+
+body .ord-filt-top-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--saas-sf-sub, var(--sf));
+  border: 1px solid var(--saas-bd, var(--ln));
+  border-bottom: 0;
+  border-radius: var(--saas-r-lg, 14px) var(--saas-r-lg, 14px) 0 0;
+}
+
+body .ord-filt-top.is-collapsed .ord-filt-top-hd {
+  border-bottom: 1px solid var(--saas-bd, var(--ln));
+  border-radius: var(--saas-r-lg, 14px);
+}
+
+body .ord-filt-top-title {
+  font-size: calc(12.5px * var(--font-scale, 1));
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+body .ord-filt-top-tog {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+body section.saas-ord-filt {
+  padding: 16px 18px;
+  margin: 0 0 16px;
+  display: grid;
+  gap: 14px;
+  box-sizing: border-box;
+}
+
+body .ord-filt-top-body > section.saas-ord-filt,
+body .ord-filt-top > section.saas-ord-filt {
+  margin: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* Grille interne : jamais de double boîte */
+body section.saas-ord-filt .saas-ord-filt-top {
+  display: grid;
+  grid-template-columns: minmax(230px, 1.45fr) repeat(5, minmax(122px, 1fr));
+  gap: 12px 14px;
+  align-items: end;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body section.saas-ord-filt .saas-ord-filt-top.av-filt-grid {
+  grid-template-columns: minmax(240px, 1.55fr) repeat(4, minmax(134px, 1fr));
+}
+
+body section.saas-ord-filt .saas-ord-filt-top > label {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin: 0;
+  min-width: 0;
+  font-size: calc(11.5px * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: color-mix(in srgb, var(--ink) 74%, var(--mut));
+}
+
+body section.saas-ord-filt .saas-ord-filt-top > label > :is(input, select) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--saas-bd-h, var(--ln));
+  border-radius: var(--saas-r-sm, 8px);
+  background-color: var(--inp, var(--sf));
+  color: var(--ink);
+  font: 500 calc(13px * var(--font-scale, 1))/1.25 inherit;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+body section.saas-ord-filt .saas-ord-filt-top > label > input[type="search"] {
+  padding-left: 36px;
+  padding-right: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 11px center;
+  background-size: 15px 15px;
+}
+
+:root[data-t="d"] body section.saas-ord-filt .saas-ord-filt-top > label > input[type="search"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-t="l"]) body section.saas-ord-filt .saas-ord-filt-top > label > input[type="search"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+  }
+}
+
+body section.saas-ord-filt .saas-ord-filt-top > label > input[type="search"]::placeholder {
+  color: color-mix(in srgb, var(--mut) 88%, transparent);
+}
+
+body section.saas-ord-filt .saas-ord-filt-top > label > select,
+body section.saas-ord-filt .saas-ord-sort-sel {
+  padding-right: 28px;
+  cursor: pointer;
+}
+
+body section.saas-ord-filt :is(input, select):hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--p) 44%, var(--saas-bd-h, var(--ln)));
+}
+
+body section.saas-ord-filt :is(input, select, button):focus-visible {
+  outline: 2px solid var(--p);
+  outline-offset: 2px;
+}
+
+/* Barre supérieure de Recherche & filtres (onglet Achats & Ventes) */
+body section.saas-ord-filt .av-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--saas-bd, var(--ln));
+}
+
+body section.saas-ord-filt .av-segs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+}
+
+body section.saas-ord-filt .av-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 5px 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+body section.saas-ord-filt .av-toolbar-meta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+body section.saas-ord-filt .av-period-custom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+body section.saas-ord-filt .av-period-custom label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  font-size: calc(11.5px * var(--font-scale, 1));
+  font-weight: 600;
+  color: color-mix(in srgb, var(--ink) 74%, var(--mut));
+}
+
+/* Barre inférieure : pastilles de filtre rapide, réinitialisation, tri & compteur */
+body section.saas-ord-filt .saas-ord-filt-bot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--saas-bd, var(--ln));
+}
+
+body section.saas-ord-filt .saas-ord-chips {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+body section.saas-ord-filt .saas-ord-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 5px 12px;
+  margin: 0;
+  border-radius: 8px;
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+body section.saas-ord-filt .saas-ord-chips .btn.s {
+  min-height: 32px;
+  padding: 5px 12px;
+  margin: 0;
+  line-height: 1.2;
+}
+
+body section.saas-ord-filt .saas-ord-filt-bot > div:last-child {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px 12px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+body section.saas-ord-filt .saas-ord-sort-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 600;
+  color: color-mix(in srgb, var(--ink) 74%, var(--mut));
+  white-space: nowrap;
+}
+
+body section.saas-ord-filt .saas-ord-sort-sel {
+  min-height: 36px;
+  height: 36px;
+  padding: 0 28px 0 11px;
+  font-size: calc(12.5px * var(--font-scale, 1));
+  line-height: 1.25;
+}
+
+body section.saas-ord-filt .saas-tw-cnt,
+body section.saas-ord-filt .av-res-cnt {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 2px;
+  font-size: calc(12px * var(--font-scale, 1));
+  font-weight: 600;
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Harmonisation Glassmorphism de Recherche et filtres */
+html[data-ui-style="glass"] body .ord-filt-top-hd {
+  background: var(--gl-sheen), var(--gl-surf-sub) !important;
+  border: 1px solid var(--gl-border-soft) !important;
+  border-bottom: 0 !important;
+  border-radius: var(--gl-radius, 16px) var(--gl-radius, 16px) 0 0 !important;
+  box-shadow: var(--gl-hi) !important;
+  backdrop-filter: blur(var(--gl-eff-blur)) saturate(var(--gl-sat)) !important;
+  -webkit-backdrop-filter: blur(var(--gl-eff-blur)) saturate(var(--gl-sat)) !important;
+}
+
+html[data-ui-style="glass"] body .ord-filt-top.is-collapsed .ord-filt-top-hd {
+  border-bottom: 1px solid var(--gl-border-soft) !important;
+  border-radius: var(--gl-radius, 16px) !important;
+}
+
+html[data-ui-style="glass"] body .ord-filt-top-body > section.saas-ord-filt,
+html[data-ui-style="glass"] body .ord-filt-top > section.saas-ord-filt {
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+}
+
+html[data-ui-style="glass"] body section.saas-ord-filt .saas-ord-filt-top {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-ui-style="glass"] body section.saas-ord-filt :is(.saas-ord-filt-top > label > input, .saas-ord-filt-top > label > select, .saas-ord-sort-sel) {
+  background-color: var(--gl-surf-inp) !important;
+  border: 1px solid var(--gl-border-soft) !important;
+  box-shadow: var(--gl-hi) !important;
+  color: var(--ink) !important;
+}
+
+html[data-ui-style="glass"] body section.saas-ord-filt :is(.saas-ord-filt-bot, .av-toolbar) {
+  border-color: var(--gl-border-soft);
+}
+
+html[data-ui-style="glass"] body section.saas-ord-filt .saas-ord-chip:not([aria-pressed="true"]):not(.is-active) {
+  background: var(--gl-sheen), var(--gl-surf-btn) !important;
+  border: 1px solid var(--gl-border-soft) !important;
+  color: color-mix(in srgb, var(--ink) 82%, var(--mut)) !important;
+  box-shadow: var(--gl-hi) !important;
+}
+
+html[data-ui-style="glass"] body section.saas-ord-filt .saas-ord-chip:is([aria-pressed="true"], .is-active) {
+  background: var(--gl-sheen), color-mix(in srgb, var(--gl-accent, var(--p)) 18%, var(--gl-surf-card)) !important;
+  border: 1px solid color-mix(in srgb, var(--gl-accent, var(--p)) 54%, var(--gl-border-soft)) !important;
+  color: var(--p) !important;
+  box-shadow: var(--gl-hi), 0 0 0 2px color-mix(in srgb, var(--gl-accent, var(--p)) 14%, transparent) !important;
+}
+
+html[data-ui-style="glass"][data-t="d"] body section.saas-ord-filt .saas-ord-chip:is([aria-pressed="true"], .is-active) {
+  color: #dbeafe !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-ui-style="glass"]:not([data-t="l"]) body section.saas-ord-filt .saas-ord-chip:is([aria-pressed="true"], .is-active) {
+    color: #dbeafe !important;
+  }
+}
+
+/* Responsive Recherche et filtres */
+@media (max-width: 1319px) {
+  body section.saas-ord-filt .saas-ord-filt-top {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1179px) {
+  body section.saas-ord-filt .saas-ord-filt-top.av-filt-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  body section.saas-ord-filt .saas-ord-filt-top.av-filt-grid > label:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  body section.saas-ord-filt .saas-ord-filt-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body section.saas-ord-filt .saas-ord-filt-top.av-filt-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body section.saas-ord-filt .saas-ord-filt-top.av-filt-grid > label:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  body section.saas-ord-filt {
+    padding: 14px;
+    gap: 12px;
+  }
+  body section.saas-ord-filt .saas-ord-filt-top > label > :is(input, select),
+  body section.saas-ord-filt .saas-ord-sort-sel {
+    min-height: 44px;
+    height: 44px;
+    font-size: max(14px, calc(13.5px * var(--font-scale, 1)));
+  }
+  body section.saas-ord-filt .saas-ord-chip,
+  body section.saas-ord-filt .saas-ord-chips .btn.s,
+  body section.saas-ord-filt .av-seg-btn {
+    min-height: 38px;
+  }
+  body section.saas-ord-filt .saas-ord-filt-bot > div:last-child {
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+  }
+  body section.saas-ord-filt .av-toolbar {
+    align-items: stretch;
+  }
+  body section.saas-ord-filt .av-segs {
+    width: 100%;
+  }
+  body section.saas-ord-filt .av-seg-btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 559px) {
+  body section.saas-ord-filt .saas-ord-filt-top,
+  body section.saas-ord-filt .saas-ord-filt-top.av-filt-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  body section.saas-ord-filt .saas-ord-filt-top.av-filt-grid > label:first-child {
+    grid-column: auto;
+  }
+  body section.saas-ord-filt .saas-ord-sort-lbl {
+    flex: 1 1 auto;
+  }
+  body section.saas-ord-filt .saas-ord-sort-sel {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  body section.saas-ord-filt .saas-ord-filt-top > label > :is(input, select),
+  body section.saas-ord-filt .saas-ord-sort-sel {
+    min-height: 44px;
+    height: 44px;
+  }
+  body section.saas-ord-filt .saas-ord-chip,
+  body section.saas-ord-filt .saas-ord-chips .btn.s {
+    min-height: 40px;
+  }
+}
+
+/* ==========================================================================
+   6) Ligne des étapes — Workflow des lots & Suivi des livraisons
+      (alignement des pastilles, connecteurs continus, espacement régulier
+       & distinction nette terminée / en cours / à venir)
+   ========================================================================== */
+body :is(.card[id^="o-"].saas-ord, .card[id^="d-"].saas-ord, .saas-ord.card) > .fx {
+  --wf-dot: 26px;
+  --wf-line: 3px;
+  --wf-line-y: calc((var(--wf-dot) - var(--wf-line)) / 2);
+  --wf-ln-done: var(--ok, #16a34a);
+  --wf-ln-todo: color-mix(in srgb, var(--mut) 30%, var(--saas-bd, var(--ln)));
+  --wf-dot-bg: var(--sf, #ffffff);
+  --wf-dot-bd: color-mix(in srgb, var(--mut) 44%, var(--saas-bd, var(--ln)));
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0;
+  margin: 14px 0 8px;
+  padding: 16px 8px 12px;
+  border: 0;
+  background: transparent;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Pastille + label uniformément espacés sur toute la ligne */
+body .saas-ord .fx > .fxs,
+body .saas-ord .fx > .fx-node {
+  position: relative;
+  flex: 1 0 112px;
+  min-width: 108px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0;
+  box-sizing: border-box;
+  scroll-snap-align: center;
+}
+
+body .saas-ord .fx > .fxs,
+body .saas-ord .fx-node > .fxs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 0 6px 6px;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 140ms ease, opacity 140ms ease;
+}
+
+body .saas-ord .fx-node > .fxs {
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+body .saas-ord button.fxs:not(:disabled):hover,
+body .saas-ord .fx-node > .fxs.is-proc:hover {
+  background: color-mix(in srgb, var(--p) 6%, transparent) !important;
+}
+
+body .saas-ord .fxs:focus-visible {
+  outline: 2px solid var(--p);
+  outline-offset: 2px;
+}
+
+/* Connecteurs horizontaux continus (zéro rupture autour des pastilles) */
+body .saas-ord .fx > .fxs::before,
+body .saas-ord .fx > .fx-node::before {
+  content: "";
+  position: absolute;
+  top: var(--wf-line-y);
+  left: 0;
+  right: 50%;
+  height: var(--wf-line);
+  margin: 0;
+  background: var(--wf-ln-todo);
+  z-index: 0;
+  pointer-events: none;
+  transition: background-color 320ms cubic-bezier(.22, 1, .36, 1);
+}
+
+body .saas-ord .fx > .fxs::after,
+body .saas-ord .fx > .fx-node::after {
+  content: "";
+  position: absolute;
+  top: var(--wf-line-y);
+  left: 50%;
+  right: 0;
+  height: var(--wf-line);
+  margin: 0;
+  background: var(--wf-ln-todo);
+  z-index: 0;
+  pointer-events: none;
+  transition: background-color 320ms cubic-bezier(.22, 1, .36, 1);
+}
+
+body .saas-ord .fx > :first-child::before,
+body .saas-ord .fx > :last-child::after {
+  display: none !important;
+}
+
+body .saas-ord .fx-node > .fxs::before,
+body .saas-ord .fx-node > .fxs::after {
+  display: none !important;
+}
+
+/* Couleur des connecteurs selon l'état */
+body .saas-ord .fx > :is(.fxs, .fx-node).done::before,
+body .saas-ord .fx > :is(.fxs, .fx-node).done::after {
+  background: var(--wf-ln-done) !important;
+}
+
+body .saas-ord .fx > :is(.fxs, .fx-node).cur::before {
+  background: var(--wf-ln-done) !important;
+}
+
+body .saas-ord .fx > :is(.fxs, .fx-node).cur::after {
+  background: var(--wf-ln-todo) !important;
+}
+
+/* Bouton + entre étapes : connecteur parfaitement aligné au centre des pastilles */
+body .saas-ord .fx > .fx-add {
+  position: relative;
+  flex: 0 0 32px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0;
+  margin: calc((var(--wf-dot) - 32px) / 2) 0 0;
+  z-index: 1;
+}
+
+body .saas-ord .fx > .fx-add::before {
+  content: "";
+  position: absolute;
+  top: calc((32px - var(--wf-line)) / 2);
+  left: 0;
+  right: 0;
+  height: var(--wf-line);
+  background: var(--wf-ln-todo);
+  z-index: 0;
+  pointer-events: none;
+  transition: background-color 320ms cubic-bezier(.22, 1, .36, 1);
+}
+
+body .saas-ord .fx > .fx-add.is-done::before {
+  background: var(--wf-ln-done) !important;
+}
+
+/* Pastille circulaire : centrée, nette, sans distorsion Glassmorphism */
+body .saas-ord .fx .fxc {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 var(--wf-dot);
+  width: var(--wf-dot);
+  height: var(--wf-dot);
+  margin: 0 0 4px;
+  box-sizing: border-box;
+  border-radius: 999px !important;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--wf-dot-bd);
+  background: var(--wf-dot-bg) !important;
+  color: #ffffff;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+body .saas-ord .fx .fxc svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+/* 1. Étape TERMINÉE */
+body .saas-ord .fx .fxs.done .fxc {
+  background: var(--ok, #16a34a) !important;
+  border-color: var(--ok, #16a34a) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--ok, #16a34a) 28%, transparent) !important;
+}
+
+body .saas-ord .fx .fxs.done b {
+  color: var(--ink);
+  font-weight: 700;
+  opacity: 1;
+}
+
+body .saas-ord .fx .fxs.done small:not(.pa):not(.so) {
+  color: color-mix(in srgb, var(--ok, #16a34a) 78%, var(--ink));
+  font-weight: 600;
+  opacity: 1;
+}
+
+/* 2. Étape EN COURS */
+body .saas-ord .fx .fxs.cur .fxc {
+  background: var(--wf-dot-bg) !important;
+  border: 2.5px solid var(--p) !important;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--p) 18%, transparent) !important;
+}
+
+body .saas-ord .fx .fxs.cur .fxc::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--p);
+}
+
+body .saas-ord .fx .fxs.cur b {
+  color: var(--p);
+  font-weight: 800;
+  opacity: 1;
+}
+
+body .saas-ord .fx .fxs.cur small:not(.pa):not(.so) {
+  display: inline-block;
+  margin-top: 1px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--p) 12%, transparent);
+  color: var(--p);
+  font-weight: 700;
+  opacity: 1;
+}
+
+:root[data-t="d"] body .saas-ord .fx .fxs.cur b,
+:root[data-t="d"] body .saas-ord .fx .fxs.cur small:not(.pa):not(.so) {
+  color: color-mix(in srgb, var(--p) 44%, #ffffff);
+}
+
+:root[data-t="d"] body .saas-ord .fx .fxs.cur small:not(.pa):not(.so) {
+  background: color-mix(in srgb, var(--p) 22%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-t="l"]) body .saas-ord .fx .fxs.cur b,
+  :root:not([data-t="l"]) body .saas-ord .fx .fxs.cur small:not(.pa):not(.so) {
+    color: color-mix(in srgb, var(--p) 44%, #ffffff);
+  }
+  :root:not([data-t="l"]) body .saas-ord .fx .fxs.cur small:not(.pa):not(.so) {
+    background: color-mix(in srgb, var(--p) 22%, transparent);
+  }
+}
+
+/* 3. Étape À VENIR */
+body .saas-ord .fx .fxs:not(.done):not(.cur):not(.locked) .fxc {
+  background: var(--wf-dot-bg) !important;
+  border: 2px solid var(--wf-dot-bd) !important;
+}
+
+body .saas-ord .fx .fxs:not(.done):not(.cur):not(.locked) b {
+  color: color-mix(in srgb, var(--ink) 64%, var(--mut));
+  font-weight: 600;
+  opacity: 1;
+}
+
+body .saas-ord .fx .fxs:not(.done):not(.cur):not(.locked) small:not(.pa):not(.so) {
+  color: var(--mut);
+  font-weight: 500;
+  opacity: 0.92;
+}
+
+/* 4. Étape verrouillée */
+body .saas-ord .fx .fxs.locked {
+  opacity: 0.62;
+}
+
+body .saas-ord .fx .fxs.locked .fxc {
+  border-style: dashed !important;
+  border-color: color-mix(in srgb, var(--mut) 65%, transparent) !important;
+  background: var(--saas-sf-sub, var(--sf)) !important;
+}
+
+/* Hover / appui long sur les pastilles */
+body .saas-ord .fx button.fxs:not(:disabled):not(.done):hover .fxc {
+  border-color: var(--p) !important;
+  transform: scale(1.06);
+}
+
+body .saas-ord .fx button.fxs.done:not(:disabled):hover .fxc {
+  transform: scale(1.06);
+}
+
+body .saas-ord .fx-node.is-lp-pressing > .fxs.is-proc .fxc {
+  border-color: var(--no) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--no) 22%, transparent) !important;
+}
+
+/* Typographie & badges sous chaque pastille */
+body .saas-ord .fx .fxs b {
+  max-width: 100%;
+  font-size: calc(12.5px * var(--font-scale, 1));
+  line-height: 1.28;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+body .saas-ord .fx .fxs small {
+  max-width: 100%;
+  font-size: calc(11px * var(--font-scale, 1));
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+body .saas-ord .fx .fxs small:is(.pa, .so) {
+  margin-top: 2px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: calc(10.5px * var(--font-scale, 1));
+  font-weight: 600;
+  line-height: 1.28;
+}
+
+body .saas-ord .fx .fx-del {
+  top: -6px;
+  right: 4px;
+}
+
+/* Contraste des connecteurs & pastilles en mode sombre et Glassmorphism */
+:root[data-t="d"] body :is(.card[id^="o-"].saas-ord, .card[id^="d-"].saas-ord, .saas-ord.card) > .fx {
+  --wf-ln-todo: color-mix(in srgb, #94a3b8 34%, transparent);
+  --wf-dot-bd: color-mix(in srgb, #94a3b8 54%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-t="l"]) body :is(.card[id^="o-"].saas-ord, .card[id^="d-"].saas-ord, .saas-ord.card) > .fx {
+    --wf-ln-todo: color-mix(in srgb, #94a3b8 34%, transparent);
+    --wf-dot-bd: color-mix(in srgb, #94a3b8 54%, transparent);
+  }
+}
+
+html[data-ui-style="glass"] body :is(.card[id^="o-"].saas-ord, .card[id^="d-"].saas-ord, .saas-ord.card) > .fx {
+  --wf-dot-bg: var(--sf, #ffffff);
+  --wf-ln-todo: color-mix(in srgb, var(--ink) 18%, transparent);
+  --wf-dot-bd: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+
+/* Responsive tactile & mobile / tablette pour la ligne des étapes */
+@media (hover: none), (pointer: coarse) {
+  body .saas-ord .fx > .fx-add {
+    flex: 0 0 44px;
+    min-width: 44px;
+    height: 44px;
+    margin: calc((var(--wf-dot) - 44px) / 2) 0 0;
+  }
+  body .saas-ord .fx > .fx-add::before {
+    top: calc((44px - var(--wf-line)) / 2);
+  }
+}
+
+@media (max-width: 900px) {
+  body .saas-ord .fx > .fxs,
+  body .saas-ord .fx > .fx-node {
+    flex: 1 0 106px;
+    min-width: 102px;
+  }
+}
+
+@media (max-width: 640px) {
+  body :is(.card[id^="o-"].saas-ord, .card[id^="d-"].saas-ord, .saas-ord.card) > .fx {
+    --wf-dot: 26px;
+    --wf-line: 2.5px;
+    padding: 14px 4px 10px;
+    margin: 12px 0 6px;
+  }
+  body .saas-ord .fx > .fxs,
+  body .saas-ord .fx > .fx-node {
+    flex: 0 0 104px;
+    min-width: 100px;
+  }
+  body .saas-ord .fx > .fx-add {
+    flex: 0 0 44px;
+    min-width: 44px;
+    height: 44px;
+    margin: calc((var(--wf-dot) - 44px) / 2) 0 0;
+  }
+  body .saas-ord .fx > .fx-add::before {
+    top: calc((44px - var(--wf-line)) / 2);
+  }
+  body .saas-ord .fx .fxs b {
+    font-size: calc(12px * var(--font-scale, 1));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .saas-ord .fx > :is(.fxs, .fx-node)::before,
+  body .saas-ord .fx > :is(.fxs, .fx-node)::after,
+  body .saas-ord .fx > .fx-add::before,
+  body .saas-ord .fx .fxc,
+  body .saas-ord .fx > .fxs,
+  body .saas-ord .fx-node > .fxs {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   7) Automatiser le passage Décorticage → Transport — marges & conteneur
+   ========================================================================== */
+body section.saas-ord-auto {
+  box-sizing: border-box;
+  margin: 0 0 16px;
+  padding: 14px 18px;
+  gap: 12px;
+}
+
+body .wl-widget-body-in > section.saas-ord-auto {
+  margin: 0 !important;
+  padding: 14px 16px 16px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body .wl-widget-body-in > section.saas-ord-auto.is-on {
+  background: color-mix(in srgb, var(--ok, #16a34a) 6%, transparent) !important;
+}
+
+body section.saas-ord-auto .saas-ord-auto-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+}
+
+body section.saas-ord-auto .saas-ord-auto-ctl {
+  display: flex;
+  align-items: center;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  margin: 0 !important;
+  padding: 12px 0 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--saas-bd, var(--ln)) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-ui-style="glass"] body section.saas-ord-auto .saas-ord-auto-ctl {
+  border-top-color: var(--gl-border-soft) !important;
+}
+
+body section.saas-ord-auto .saas-ord-auto-ctl label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: calc(12.5px * var(--font-scale, 1));
+  font-weight: 600;
+  color: color-mix(in srgb, var(--ink) 74%, var(--mut));
+}
+
+body section.saas-ord-auto .saas-ord-auto-ctl :is(select, input[type="number"], input[data-money]) {
+  min-height: 36px;
+  height: 36px;
+  padding: 0 10px;
+  margin: 0;
+  box-sizing: border-box;
+  border-radius: var(--saas-r-sm, 8px);
+}
+
+html[data-ui-style="glass"] body section.saas-ord-auto .saas-ord-auto-ctl :is(select, input[type="number"], input[data-money]) {
+  background: var(--gl-surf-inp) !important;
+  border: 1px solid var(--gl-border-soft) !important;
+  box-shadow: var(--gl-hi) !important;
+  color: var(--ink) !important;
+}
+
+body section.saas-ord-auto .saas-ord-auto-ctl > .mut {
+  line-height: 1.35;
+}
+
+@media (max-width: 768px) {
+  body section.saas-ord-auto {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  body .wl-widget-body-in > section.saas-ord-auto {
+    padding: 12px 14px 14px !important;
+  }
+  body section.saas-ord-auto .saas-ord-auto-ctl {
+    padding: 10px 0 0 !important;
+    gap: 10px 12px;
+  }
+  body section.saas-ord-auto .saas-ord-auto-ctl :is(select, input[type="number"], input[data-money]) {
+    min-height: 42px;
+    height: 42px;
+  }
+  body section.saas-ord-auto .saas-ord-auto-ctl > :is(.mut, [data-ord-auto-apply]) {
+    margin-left: 0 !important;
+    width: 100%;
   }
 }
 
